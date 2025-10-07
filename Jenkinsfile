@@ -2,7 +2,7 @@ pipeline {
   agent any
 
   environment {
-    DOCKER_REGISTRY = 'Rinki0107' // change this if your Docker Hub username is different
+    DOCKER_REGISTRY = 'Rinki0107'// change this if your Docker Hub username is different
     IMAGE_NAME = 'my-nodejs-app'
   }
 
