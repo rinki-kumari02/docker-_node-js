@@ -42,13 +42,10 @@ pipeline {
     stage('Deploy Multi-Container App') {
       steps {
         script {
-          bat """
-            @echo off
-            docker stop node-web node-mongo-db || exit /b 0
-            docker rm node-web node-mongo-db || exit /b 0
-            set BUILD_NUMBER=%BUILD_NUMBER%
-            docker-compose up -d 
-          """
+          bat "docker stop node-web node-mongo-db || exit /b 0"
+          bat "docker rm node-web node-mongo-db || exit /b 0"
+          bat "set BUILD_NUMBER=%BUILD_NUMBER%"
+          bat "docker-compose up -d"
         }
       }
     }
